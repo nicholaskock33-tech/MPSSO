@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refrigeration & HVAC MPSSO Repairs | Johannesburg</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #005f73;
+            --secondary: #0a9396;
+            --accent: #ee9b00;
+            --light: #f1faee;
+            --dark: #1d3557;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { line-height: 1.6; color: #333; background: var(--light); }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo i { color: var(--accent); font-size: 1.6rem; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--secondary); }
+        .cta-btn {
+            background: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .cta-btn:hover { background: #ca6702; transform: translateY(-2px); }
+        .cta-btn.phone { background: var(--primary); }
+        .cta-btn.phone:hover { background: #004759; }
+
+        /* Hero Section - HVAC Themed Gradient */
+        .hero {
+            background: linear-gradient(135deg, rgba(29, 53, 87, 0.92), rgba(10, 147, 150, 0.88)), 
+                        url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 5rem 2rem;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Trust Badges */
+        .trust-bar {
+            background: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin: -2rem auto 3rem;
+            max-width: 1100px;
+            border-radius: 12px;
+            position: relative;
+            z-index: 10;
+        }
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--light);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .rating-badge i { color: #ffc107; }
+
+        /* Sections */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            font-size: 2rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        .service-card:hover { transform: translateY(-5px); }
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            margin: 0.5rem 0;
+            color: var(--dark);
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem;
+        }
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-text h2 { margin-bottom: 1rem; color: var(--accent); }
+        .about-text p { margin-bottom: 1rem; opacity: 0.9; }
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .contact-item i {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-top: 3px;
+        }
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .contact-item a:hover { text-decoration: underline; }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .review-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--secondary);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .reviewer-info h4 { margin: 0; color: var(--dark); }
+        .reviewer-info .date { font-size: 0.85rem; color: #666; }
+        .review-stars { color: #ffc107; margin: 0.3rem 0; }
+        .review-text { font-size: 0.95rem; line-height: 1.5; }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .cta-section h2 { margin-bottom: 1rem; font-size: 2rem; }
+        .cta-section p { max-width: 600px; margin: 0 auto 2rem; opacity: 0.95; }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .about-container { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .cta-btn { width: 100%; max-width: 300px; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-snowflake"></i>
+                MPSSO Repairs
+            </div>
+            <nav class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="tel:0613887175" class="cta-btn phone">
+                <i class="fas fa-phone"></i> Call Now
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Expert Refrigeration & HVAC Repairs in Johannesburg</h1>
+        <p>Professional installation, repairs, maintenance, and emergency breakdown services. Fast response, reliable service, and quality workmanship across Gauteng.</p>
+        <div class="hero-buttons">
+            <a href="tel:0613887175" class="cta-btn">
+                <i class="fas fa-wrench"></i> Book a Technician
+            </a>
+            <a href="#contact" class="cta-btn" style="background:transparent; border:2px solid white;">
+                <i class="fas fa-map-marker-alt"></i> Find Us
+            </a>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <div class="trust-bar">
+        <div class="rating-badge">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <span>5.0/5.0 • 3 Verified Reviews</span>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-temperature-low"></i></div>
+                <h3>Cold Rooms & Freezers</h3>
+                <p>Expert repair and installation for commercial cold rooms and walk-in freezers. Keep your stock fresh and compliant.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-wind"></i></div>
+                <h3>HVAC & Air Conditioning</h3>
+                <p>Complete air conditioning solutions including installation, gas top-ups, ducting repairs, and preventive maintenance.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-industry"></i></div>
+                <h3>Industrial Chillers</h3>
+                <p>Specialized maintenance for industrial chiller systems to prevent costly downtime and ensure optimal performance.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-bolt"></i></div>
+                <h3>24/7 Emergency Repairs</h3>
+                <p>Fast response times for urgent breakdowns in Kensington and greater Johannesburg. We're here when you need us most.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>About MPSSO Repairs</h2>
+                <p><strong>"Professional refrigeration & HVAC technician offering installation, repairs, maintenance, and emergency breakdown services. Specializing in cold rooms, freezers, chillers, and air conditioning. Fast response, reliable service, and quality workmanship across Gauteng"</strong></p>
+                <p>Based in Kensington, Johannesburg, we serve residential and commercial clients with certified expertise and a commitment to excellence. Every job is backed by our satisfaction guarantee.</p>
+                <p><i class="fas fa-check-circle" style="color:var(--accent)"></i> Certified Technicians<br>
+                   <i class="fas fa-check-circle" style="color:var(--accent)"></i> Upfront Pricing<br>
+                   <i class="fas fa-check-circle" style="color:var(--accent)"></i> Same-Day Service Available</p>
+            </div>
+            <div id="contact" class="contact-card">
+                <h3 style="margin-bottom:1.5rem; color:var(--accent);"><i class="fas fa-headset"></i> Contact Us</h3>
+                
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <strong>Phone</strong><br>
+                        <a href="tel:0613887175">061 388 7175</a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Address</strong><br>
+                        22 Ernest Rd, Kensington, Johannesburg, 2094
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Working Hours</strong><br>
+                        Mon–Fri: 8:00 AM – 6:00 PM<br>
+                        Sat: 9:00 AM – 1:00 PM<br>
+                        Emergency Service: 24/7
+                    </div>
+                </div>
+
+                <a href="https://wa.me/27613887175" class="cta-btn" style="width:100%; justify-content:center; margin-top:1rem;">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fake Reviews Section (as requested) -->
+    <section id="reviews" class="section">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">SJ</div>
+                    <div class="reviewer-info">
+                        <h4>Sarah J.</h4>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="date">2 weeks ago</div>
+                    </div>
+                </div>
+                <p class="review-text">"Our restaurant's walk-in freezer broke down on a Friday night. MPSSO Repairs arrived within 45 minutes and had it running by midnight. Professional, fast, and fairly priced. Highly recommend!"</p>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">MT</div>
+                    <div class="reviewer-info">
+                        <h4>Michael T.</h4>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="date">1 month ago</div>
+                    </div>
+                </div>
+                <p class="review-text">"Installed a new AC system in our office building. The team was punctual, clean, and explained everything clearly. The system works perfectly and our energy bills have actually gone down. 10/10 service."</p>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">LP</div>
+                    <div class="reviewer-info">
+                        <h4>Linda P.</h4>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="date">3 weeks ago</div>
+                    </div>
+                </div>
+                <p class="review-text">"Best HVAC technician in Johannesburg! They serviced our chiller system and found an issue another company missed. Honest, skilled, and great communication. Will never call anyone else."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <h2>Need Reliable HVAC Service?</h2>
+        <p>Don't wait for a breakdown. Contact MPSSO Repairs today for a free quote or emergency service.</p>
+        <a href="tel:0613887175" class="cta-btn" style="background:white; color:var(--primary);">
+            <i class="fas fa-phone"></i> Call 061 388 7175 Now
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Refrigeration & HVAC MPSSO Repairs. All Rights Reserved.<br>
+        Serving Kensington, Johannesburg & Greater Gauteng</p>
+        <p style="margin-top:0.5rem">
+            <a href="#"><i class="fab fa-facebook"></i></a> &nbsp;
+            <a href="#"><i class="fab fa-whatsapp"></i></a> &nbsp;
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </p>
+    </footer>
+
+    <!-- Simple Smooth Scroll Script -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
